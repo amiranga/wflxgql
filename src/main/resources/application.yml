@@ -1,0 +1,20 @@
+spring:
+  r2dbc:
+    url: r2dbc:h2:mem:///testdb
+    username: sa
+    password:
+  graphql:
+    graphiql:
+      enabled: true
+      path: /graphiql
+  sql:
+    init:
+      mode: always
+
+server:
+  port: 8080
+
+logging:
+  level:
+    org.springframework.graphql: DEBUG
+    io.r2dbc: DEBUG

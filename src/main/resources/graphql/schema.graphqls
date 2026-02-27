@@ -1,0 +1,41 @@
+type Query {
+    allUsers: [User!]!
+    userById(id: ID!): User
+    allDepartments: [Department!]!
+    departmentById(id: ID!): Department
+}
+
+type Mutation {
+    createUser(input: UserInput!): User!
+    updateUser(id: ID!, input: UserInput!): User!
+    deleteUser(id: ID!): Boolean!
+
+    createDepartment(input: DepartmentInput!): Department!
+    updateDepartment(id: ID!, input: DepartmentInput!): Department!
+    deleteDepartment(id: ID!): Boolean!
+}
+
+type User {
+    id: ID!
+    name: String!
+    email: String!
+    department: Department
+}
+
+type Department {
+    id: ID!
+    name: String!
+    location: String!
+    users: [User!]!
+}
+
+input UserInput {
+    name: String!
+    email: String!
+    departmentId: ID
+}
+
+input DepartmentInput {
+    name: String!
+    location: String!
+}
